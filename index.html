@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A clean, searchable UPSC Mains previous-year question bank for General Studies and Psychology optional papers.">
+  <title>UPSC Mains PYQ Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="UPSC PYQ Bank home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-copy"><strong>PYQ<span>Bank</span></strong><small>UPSC MAINS · STUDY SMARTER</small></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home">Library</button>
+        <button class="nav-link" data-page="questions">Questions</button>
+        <button class="nav-link" data-page="frequency">Topic trends</button>
+      </nav>
+      <div class="top-actions">
+        <span class="data-pill"><span class="status-dot"></span> Sample library</span>
+        <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☾</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PREPARATION, ORGANIZED</div>
+          <h1>Every question.<br><em>A clearer path.</em></h1>
+          <p>Explore the UPSC Mains question archive by paper, subject, and recurring themes. Find what matters. Practice with intent.</p>
+          <div class="hero-meta"><span><b id="hero-count">—</b> questions</span><i></i><span>2016 — 2025</span><i></i><span>6 papers</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-sheet sheet-back"><span></span><span></span><span></span></div>
+          <div class="art-sheet sheet-front"><b>GS</b><span class="sheet-rule"></span><span></span><span></span><span class="short"></span><div class="sheet-stamp">THINK<br>DEEPER</div></div>
+          <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Library overview">
+        <div class="stat-card"><span class="stat-icon icon-terracotta">▤</span><div><strong id="stat-papers">6</strong><small>EXAM PAPERS</small></div></div>
+        <div class="stat-card"><span class="stat-icon icon-sage">◷</span><div><strong>10 <small>yrs</small></strong><small>YEAR RANGE</small></div></div>
+        <div class="stat-card"><span class="stat-icon icon-blue">◎</span><div><strong id="stat-topics">—</strong><small>UNIQUE TOPICS</small></div></div>
+        <div class="stat-card"><span class="stat-icon icon-gold">↗</span><div><strong id="stat-themes">—</strong><small>REPEATED THEMES</small></div></div>
+      </section>
+
+      <section class="page-content" id="page-home">
+        <div class="section-heading">
+          <div><div class="eyebrow muted"><span class="eyebrow-line"></span> THE QUESTION LIBRARY</div><h2>Choose your paper</h2><p>Start broad, then zoom into the subjects you’re working on.</p></div>
+          <button class="text-button" data-page="questions">Browse all questions <span>↗</span></button>
+        </div>
+        <div class="paper-grid" id="paper-grid" aria-live="polite"></div>
+        <div class="home-lower">
+          <div class="lower-note"><span class="note-icon">✳</span><div><strong>Make the patterns work for you.</strong><p>Review recurring themes and build a balanced practice plan from what UPSC has asked before.</p><button class="inline-link" data-page="frequency">Explore topic trends <span>→</span></button></div></div>
+          <div class="quick-stat"><span class="quick-stat-label">A GOOD PLACE TO START</span><strong>Filter by focus.</strong><p>Use year, subject, marks, and keyword filters to find your next practice question.</p><button class="button button-dark" data-page="questions">Open question bank <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section class="page-content hidden" id="page-questions">
+        <div class="section-heading question-heading">
+          <div><div class="eyebrow muted"><span class="eyebrow-line"></span> PRACTICE WITH PURPOSE</div><h2 id="questions-title">Question bank</h2><p id="questions-description">Filter and sort the archive to match your study plan.</p></div>
+          <div class="heading-actions"><button class="button button-outline" id="clear-filters">Reset filters</button><button class="button button-dark" id="print-button">Print / Save PDF <span>↗</span></button></div>
+        </div>
+        <div class="filter-panel">
+          <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search questions, topics, tags…" aria-label="Search questions"></div>
+          <div class="filter-fields">
+            <label class="filter-control"><span>Paper</span><select id="paper-filter"><option value="">All papers</option></select></label>
+            <label class="filter-control"><span>Subject</span><select id="subject-filter"><option value="">All subjects</option></select></label>
+            <label class="filter-control"><span>Topic</span><select id="topic-filter"><option value="">All topics</option></select></label>
+            <label class="filter-control"><span>Marks / limit</span><select id="marks-filter"><option value="">Any marks</option><option value="10">10 marks</option><option value="15">15 marks</option><option value="20">20 marks</option><option value="250-word">250-word</option></select></label>
+            <label class="filter-control year-control"><span>Year from</span><select id="year-from"></select></label>
+            <label class="filter-control year-control"><span>Year to</span><select id="year-to"></select></label>
+          </div>
+          <div class="filter-bottom"><div class="check-filters"><label class="check-chip"><input type="checkbox" id="bookmarked-filter"><span class="tiny-bookmark">◆</span> Bookmarked</label><label class="check-chip"><input type="checkbox" id="done-filter"><span class="tiny-check">✓</span> Done</label></div>
+            <div class="sort-control"><span>Group by</span><div class="segmented" role="group" aria-label="Sort questions"><button class="sort-button selected" data-sort="subject">Subject</button><button class="sort-button" data-sort="year">Year</button></div></div>
+          </div>
+        </div>
+        <div id="subject-picker" class="subject-picker hidden" aria-label="Subjects in selected paper"></div>
+        <div class="results-bar"><span id="results-count">Loading questions…</span><span class="results-hint">Your bookmarks and progress stay on this device.</span></div>
+        <div id="question-results" class="question-results"></div>
+        <div id="empty-state" class="empty-state hidden"><span>⌕</span><h3>No questions found</h3><p>Try widening the year range or clearing a filter.</p><button class="button button-outline" id="empty-reset">Reset filters</button></div>
+      </section>
+
+      <section class="page-content hidden" id="page-frequency">
+        <div class="section-heading">
+          <div><div class="eyebrow muted"><span class="eyebrow-line"></span> LOOK FOR THE SIGNAL</div><h2>Topic frequency</h2><p>See which themes appear most often in the questions currently in your library.</p></div>
+          <label class="filter-control trend-paper"><span>Paper</span><select id="trend-paper-filter"><option value="">All papers</option></select></label>
+        </div>
+        <div class="trend-summary"><span class="trend-badge">✳</span><div><strong id="trend-summary-title">Patterns emerge with practice.</strong><p id="trend-summary-text">Each bar represents the number of questions tagged to a topic in this sample archive.</p></div></div>
+        <div class="chart-card"><div class="chart-header"><div><span class="chart-kicker">TOPIC OCCURRENCES</span><h3>What comes up?</h3></div><span class="chart-period">2016 — 2025</span></div><div id="topic-chart" class="topic-chart" role="img" aria-label="Bar chart showing topic frequency"></div><p class="chart-footnote">Frequency reflects this sample dataset, not an official UPSC trend analysis. A question is counted once for its primary topic.</p></div>
+      </section>
+    </main>
+    <footer class="footer"><div class="footer-brand"><span class="brand-mark small-mark">P</span><span>UPSC Mains PYQ Bank</span></div><span>Build understanding. Then build your answer.</span><button class="back-top" id="back-top">Back to top ↑</button></footer>
+  </div>
+  <noscript><div class="noscript">This question bank needs JavaScript enabled to load the sample archive.</div></noscript>
+</body>
+</html>
